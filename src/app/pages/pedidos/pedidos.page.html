@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Pedidos asignados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-list *ngIf="serviciosAsignados.length > 0">
+
+    <ion-card *ngFor="let s of serviciosAsignados">
+      <ion-card-header>
+        <ion-card-title>
+          Ruta: {{ s.ruta?.nombre || s.ruta?.attributes?.nombre }}
+        </ion-card-title>
+        <ion-card-subtitle>
+          Cliente: {{ s.cliente?.nombre || s.cliente?.attributes?.nombre }}
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p><strong>Observación:</strong> {{ s.observacion }}</p>
+        <p><strong>Nota:</strong> {{ s.nota }}</p>
+
+        <ion-button
+          expand="block"
+          color="success"
+          (click)="agregarASurtido(s)">
+          Agregar a surtido
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+  </ion-list>
+
+  <ion-text color="medium" *ngIf="serviciosAsignados.length === 0">
+    <p class="ion-text-center ion-padding">
+      No hay pedidos asignados
+    </p>
+  </ion-text>
+
+</ion-content>
